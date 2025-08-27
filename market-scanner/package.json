@@ -1,0 +1,20 @@
+{
+  "name": "market-scanner-function",
+  "version": "1.0.0",
+  "description": "Google Cloud Function for pre-market stock scanning",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "gcloud functions deploy market-scanner --runtime nodejs20 --trigger-topic market-scanner-trigger --region us-east1 --memory 512MB --timeout 540s --set-env-vars-from-file .env.yaml",
+    "deploy-scheduler": "gcloud scheduler jobs create pubsub market-scanner-schedule --schedule='0 4 * * 1-5' --time-zone='America/New_York' --topic=market-scanner-trigger --message-body='{}' --location=us-east1"
+  },
+  "dependencies": {
+    "@google-cloud/logging": "^11.0.0",
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

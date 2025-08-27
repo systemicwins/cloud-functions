@@ -1,0 +1,5 @@
+aiohttp==3.9.1
+redis==5.0.1
+pytz==2023.3
+google-cloud-secret-manager==2.16.4
+asyncio-mqtt==0.16.1
